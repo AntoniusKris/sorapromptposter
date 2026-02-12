@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Tutorial: Creating Sora Poster Prompt</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  overflow-x: hidden;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.slide {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 20px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1 {
+  font-size: 3.5em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+h2 {
+  font-size: 2.5em;
+  margin-bottom: 25px;
+  color: #ffd700;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+h3 {
+  font-size: 1.8em;
+  margin: 25px 0 15px 0;
+  color: #90EE90;
+}
+
+p {
+  font-size: 1.3em;
+  max-width: 900px;
+  line-height: 1.8em;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  font-size: 1.5em;
+  color: #e0e0e0;
+  margin-bottom: 30px;
+}
+
+.example-box {
+  background: rgba(255,255,255,0.15);
+  padding: 30px;
+  border-radius: 15px;
+  margin: 25px 0;
+  max-width: 950px;
+  width: 100%;
+  backdrop-filter: blur(10px);
+  border: 2px solid rgba(255,255,255,0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+.example-box p {
+  text-align: left;
+  margin-bottom: 12px;
+}
+
+.example-box strong {
+  color: #ffd700;
+  font-size: 1.1em;
+}
+
+.icon-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+}
+
+.icon {
+  font-size: 4em;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.icon:hover {
+  transform: scale(1.2) rotate(5deg);
+}
+
+.formula-box {
+  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  padding: 25px;
+  border-radius: 12px;
+  margin: 25px 0;
+  max-width: 800px;
+  width: 100%;
+  font-size: 1.2em;
+  line-height: 1.6em;
+}
+
+table {
+  margin: 25px auto;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  max-width: 700px;
+}
+
+th, td {
+  padding: 15px 25px;
+  text-align: left;
+  border: 1px solid rgba(255,255,255,0.2);
+}
+
+th {
+  background: rgba(255,215,0,0.3);
+  font-weight: bold;
+  font-size: 1.2em;
+}
+
+.checklist {
+  text-align: left;
+  font-size: 1.4em;
+  line-height: 2em;
+  max-width: 600px;
+}
+
+.checklist-item {
+  margin: 15px 0;
+  padding-left: 40px;
+  position: relative;
+}
+
+.checklist-item::before {
+  content: "✔";
+  position: absolute;
+  left: 0;
+  color: #90EE90;
+  font-size: 1.3em;
+}
+
+.btn {
+  padding: 15px 35px;
+  font-size: 1.2em;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  margin: 15px;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  font-weight: bold;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #38ef7d 0%, #11998e 100%);
+}
+
+.navigation {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 15px;
+  z-index: 1000;
+}
+
+.nav-dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-dot.active {
+  background: #ffd700;
+  transform: scale(1.3);
+}
+
+.nav-dot:hover {
+  background: #fff;
+}
+
+.step-number {
+  display: inline-block;
+  background: #ffd700;
+  color: #333;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  border-radius: 50%;
+  font-size: 1.5em;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.highlight {
+  background: rgba(255,215,0,0.3);
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-weight: bold;
+}
+
+.prompt-box {
+  background: rgba(0,0,0,0.4);
+  padding: 30px;
+  border-radius: 15px;
+  margin: 25px 0;
+  max-width: 1000px;
+  width: 100%;
+  text-align: left;
+  font-family: 'Courier New', monospace;
+  font-size: 1.1em;
+  line-height: 1.8em;
+  border: 2px solid #ffd700;
+}
+
+.replace-text {
+  color: #ff6b6b;
+  font-weight: bold;
+  background: rgba(255,107,107,0.2);
+  padding: 2px 5px;
+  border-radius: 3px;
+}
+
+.list-style {
+  text-align: left;
+  max-width: 800px;
+  margin: 20px auto;
+}
+
+.list-style li {
+  margin: 12px 0;
+  font-size: 1.2em;
+  line-height: 1.6em;
+}
+
+.warning-box {
+  background: rgba(255,107,107,0.3);
+  border-left: 5px solid #ff6b6b;
+  padding: 20px;
+  margin: 20px 0;
+  max-width: 800px;
+  border-radius: 8px;
+}
+
+.success-box {
+  background: rgba(144,238,144,0.3);
+  border-left: 5px solid #90EE90;
+  padding: 20px;
+  margin: 20px 0;
+  max-width: 800px;
+  border-radius: 8px;
+}
+
+.scroll-hint {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 0.9em;
+  opacity: 0.6;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+@media (max-width: 768px) {
+  h1 { font-size: 2.2em; }
+  h2 { font-size: 1.8em; }
+  h3 { font-size: 1.4em; }
+  p, .formula-box { font-size: 1.1em; }
+  .slide { padding: 40px 15px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 0: TITLE -->
+<div class="slide" id="slide-0">
+  <h1>🎨 Complete Tutorial</h1>
+  <h2>How to Create a Poster Prompt Using Sora</h2>
+  <p class="subtitle">From Analytical Exposition Text → Visual Poster Prompt</p>
+  <button class="btn btn-primary" onclick="scrollToSlide(1)">Let's Start! 🚀</button>
+</div>
+
+<!-- SLIDE 1: INTRODUCTION -->
+<div class="slide" id="slide-1">
+  <span class="step-number">📖</span>
+  <h2>What You Will Learn</h2>
+  <div class="example-box">
+    <h3>In This Tutorial:</h3>
+    <ul class="list-style">
+      <li>✅ How to understand your analytical text</li>
+      <li>✅ How to turn arguments into visuals</li>
+      <li>✅ How to choose keywords and icons</li>
+      <li>✅ How to complete the Sora prompt correctly</li>
+      <li>✅ See a complete example from start to finish</li>
+    </ul>
+  </div>
+</div>
+
+<!-- SLIDE 2: EXAMPLE TEXT -->
+<div class="slide" id="slide-2">
+  <h2>📝 Example Analytical Text</h2>
+  <p>We will use this example throughout the tutorial:</p>
+  <div class="example-box">
+    <h3>Topic: AI Does Not Make Students Lazy</h3>
+    <p><strong>Position:</strong> <span class="highlight">Disagree</span> (We believe AI does NOT make students lazy)</p>
+    
+    <p style="margin-top: 20px;"><strong>Argument 1:</strong></p>
+    <p>AI helps students understand lessons more easily. With AI assistance, students can get explanations in different ways until they truly understand the concept. This makes learning more effective and helps students become better learners.</p>
+    
+    <p style="margin-top: 20px;"><strong>Argument 2:</strong></p>
+    <p>AI saves time and helps students focus on important tasks. Instead of spending hours searching for information, AI helps students find what they need quickly. This allows them to use their time more productively and focus on deeper learning and critical thinking.</p>
+  </div>
+</div>
+
+<!-- SLIDE 3: STEP 1 - UNDERSTAND THE TEXT -->
+<div class="slide" id="slide-3">
+  <span class="step-number">1</span>
+  <h2>STEP 1: Understand Your Analytical Text</h2>
+  <p>Before creating a poster, you need to identify these 5 things:</p>
+  
+  <div class="example-box">
+    <p><strong>1. Topic:</strong> AI Does Not Make Students Lazy</p>
+    <p><strong>2. Stance:</strong> Disagree (we say AI does NOT make students lazy)</p>
+    <p><strong>3. Argument 1:</strong> AI helps students understand lessons more easily</p>
+    <p><strong>4. Argument 2:</strong> AI saves time and helps students focus</p>
+    <p><strong>5. Keywords:</strong> understand, productive, responsible, time management</p>
+  </div>
+  
+  <div class="success-box">
+    <strong>✔ Important:</strong> Make sure you can summarize each argument in ONE sentence!
+  </div>
+</div>
+
+<!-- SLIDE 4: STEP 2 - TURN ARGUMENTS INTO VISUALS -->
+<div class="slide" id="slide-4">
+  <span class="step-number">2</span>
+  <h2>STEP 2: Turn Arguments into Visuals</h2>
+  <p>Use the <strong>3 Question Formula</strong>:</p>
+  
+  <div class="formula-box">
+    <strong>Formula:</strong><br>
+    1️⃣ Who? (Who is in the picture?)<br>
+    2️⃣ Doing what? (What action are they doing?)<br>
+    3️⃣ Symbol? (What objects/symbols show the idea?)
+  </div>
+  
+  <h3>Example - Argument 1:</h3>
+  <div class="example-box">
+    <p><strong>Argument:</strong> AI helps students understand lessons more easily</p>
+    <table>
+      <tr>
+        <th>Question</th>
+        <th>Answer</th>
+      </tr>
+      <tr>
+        <td>Who?</td>
+        <td>A student</td>
+      </tr>
+      <tr>
+        <td>Doing what?</td>
+        <td>Using AI on a laptop</td>
+      </tr>
+      <tr>
+        <td>Symbol?</td>
+        <td>Light bulb, math equations, open book</td>
+      </tr>
+    </table>
+    <p style="margin-top: 20px;"><strong>Visual Description:</strong><br>
+    <span class="highlight">A student using AI on a laptop with floating math equations and a glowing light bulb above their head</span></p>
+  </div>
+</div>
+
+<!-- SLIDE 5: VISUAL EXAMPLE 2 -->
+<div class="slide" id="slide-5">
+  <span class="step-number">2</span>
+  <h2>STEP 2 Continued: Argument 2 Visual</h2>
+  
+  <h3>Example - Argument 2:</h3>
+  <div class="example-box">
+    <p><strong>Argument:</strong> AI saves time and helps students focus on important tasks</p>
+    <table>
+      <tr>
+        <th>Question</th>
+        <th>Answer</th>
+      </tr>
+      <tr>
+        <td>Who?</td>
+        <td>A student</td>
+      </tr>
+      <tr>
+        <td>Doing what?</td>
+        <td>Organizing notes/planning</td>
+      </tr>
+      <tr>
+        <td>Symbol?</td>
+        <td>Clock, checklist, digital planner</td>
+      </tr>
+    </table>
+    <p style="margin-top: 20px;"><strong>Visual Description:</strong><br>
+    <span class="highlight">A student organizing ideas with a digital planner, a clock symbol showing time efficiency, and a checklist being completed</span></p>
+  </div>
+  
+  <div class="warning-box">
+    <strong>❌ Don't:</strong> Copy the paragraph word-for-word<br>
+    <strong>✔ Do:</strong> Show actions, objects, and symbols
+  </div>
+</div>
+
+<!-- SLIDE 6: STEP 3 - CHOOSE KEYWORDS -->
+<div class="slide" id="slide-6">
+  <span class="step-number">3</span>
+  <h2>STEP 3: Choose Keywords</h2>
+  <p>Keywords are the <strong>most important words</strong> from your arguments.</p>
+  
+  <h3>How to Choose Keywords:</h3>
+  <div class="example-box">
+    <p><strong>1. Look at your arguments</strong></p>
+    <p>Argument 1: AI helps students <u>understand</u> lessons more easily</p>
+    <p>Argument 2: AI saves time and helps students be more <u>productive</u> and <u>responsible</u> with <u>time management</u></p>
+    
+    <p style="margin-top: 25px;"><strong>2. Choose 3-4 STRONG words only</strong></p>
+    <p>❌ Bad keywords: student, AI, lesson (too general)</p>
+    <p>✔ Good keywords: understand, productive, responsible, time management</p>
+  </div>
+  
+  <div class="success-box">
+    <strong>Golden Rule:</strong> If someone reads only your keywords, they should understand your position!
+  </div>
+</div>
+
+<!-- SLIDE 7: STEP 4 - CHOOSE ICONS -->
+<div class="slide" id="slide-7">
+  <span class="step-number">4</span>
+  <h2>STEP 4: Choose Icons</h2>
+  <p>Icons are <strong>picture versions</strong> of your keywords.</p>
+  
+  <h3>Keyword → Icon Matching:</h3>
+  <div class="example-box">
+    <table>
+      <tr>
+        <th>Keyword</th>
+        <th>Icon</th>
+      </tr>
+      <tr>
+        <td>understand</td>
+        <td>light bulb 💡</td>
+      </tr>
+      <tr>
+        <td>learning (AI)</td>
+        <td>robot 🤖</td>
+      </tr>
+      <tr>
+        <td>knowledge</td>
+        <td>book 📘</td>
+      </tr>
+      <tr>
+        <td>time management</td>
+        <td>clock ⏰</td>
+      </tr>
+    </table>
+  </div>
+  
+  <h3>Our Icons:</h3>
+  <div class="icon-container">
+    <span class="icon" title="robot (AI)">🤖</span>
+    <span class="icon" title="book (learning)">📘</span>
+    <span class="icon" title="clock (time)">⏰</span>
+    <span class="icon" title="light bulb (understanding)">💡</span>
+  </div>
+  
+  <div class="formula-box">
+    <strong>Easy Test:</strong> If you can draw it in 5 seconds, it's a good icon!
+  </div>
+</div>
+
+<!-- SLIDE 8: THE PROMPT TEMPLATE -->
+<div class="slide" id="slide-8">
+  <h2>📋 The Sora Prompt Template</h2>
+  <p>Here is the prompt you will use. <strong>Only replace the words in [brackets]!</strong></p>
+  
+  <div class="prompt-box">
+A bold digital cartoon-style mural poster with a dramatic color palette, illustrating the debate "<span class="replace-text">[The name of topic]</span>" from a <span class="replace-text">[STANCE: agree or disagree]</span> perspective.
+
+The artwork is highly expressive and stylized, fully digital illustration (not realistic, not photographic). Thick outlines, exaggerated cartoon characters, flat yet vibrant colors, and strong visual contrasts dominate the scene.
+
+Dramatic and colorful visuals as the main tone, showing clean digital icons of <span class="replace-text">[icon 1]</span>, <span class="replace-text">[icon 2]</span>, <span class="replace-text">[icon 3]</span>, and <span class="replace-text">[icon 4]</span> to represent the topic.
+
+At the center, bold digital graffiti-style cartoon lettering reads:
+"<span class="replace-text">[The name of topic]</span>"
+
+The composition is blended into two clear visual sections representing the two arguments in an analytical exposition:
+
+Argument 1 visualized through <span class="replace-text">[description visual of argument 1]</span>
+
+Argument 2 visualized through <span class="replace-text">[description visual of argument 2]</span>
+
+Additional hand-drawn-style digital text appears subtly in the mural, such as:
+"<span class="replace-text">[keyword 1]</span>", "<span class="replace-text">[keyword 2]</span>", "<span class="replace-text">[keyword 3]</span>", and "<span class="replace-text">[keyword 4]</span>"
+
+Clean digital lighting, strong color contrast, dynamic shapes, and smooth vector-like shading. No wall texture, no paint splashes, no photographic elements. High energy, clear visual storytelling. Designed as an educational digital mural poster for teenage students.
+  </div>
+</div>
+
+<!-- SLIDE 9: STEP 5 - REPLACING THE BRACKETS -->
+<div class="slide" id="slide-9">
+  <span class="step-number">5</span>
+  <h2>STEP 5: How to Replace the Brackets</h2>
+  
+  <div class="warning-box">
+    <strong>⚠️ IMPORTANT RULES:</strong><br>
+    ✔ Only replace words inside [ ]<br>
+    ✔ Keep all other instructions unchanged<br>
+    ❌ Don't delete style descriptions<br>
+    ❌ Don't change the prompt structure
+  </div>
+  
+  <h3>What to Replace:</h3>
+  <div class="example-box">
+    <p><strong>1️⃣ [The name of topic]</strong> → AI Does Not Make Students Lazy</p>
+    <p><strong>2️⃣ [STANCE]</strong> → disagree</p>
+    <p><strong>3️⃣ [icon 1], [icon 2], [icon 3], [icon 4]</strong> → robot, book, clock, light bulb</p>
+    <p><strong>4️⃣ [description visual of argument 1]</strong> → a student using AI on a laptop with floating math equations and a glowing light bulb above their head</p>
+    <p><strong>5️⃣ [description visual of argument 2]</strong> → a student organizing ideas with a digital planner, a clock symbol showing time efficiency, and a checklist being completed</p>
+    <p><strong>6️⃣ [keyword 1-4]</strong> → "understand", "productive", "responsible", "time management"</p>
+  </div>
+</div>
+
+<!-- SLIDE 10: COMPLETE EXAMPLE -->
+<div class="slide" id="slide-10">
+  <h2>✨ Complete Prompt Example</h2>
+  <p>Here is the FINAL prompt after all replacements:</p>
+  
+  <div class="prompt-box" style="border-color: #90EE90;">
+A bold digital cartoon-style mural poster with a dramatic color palette, illustrating the debate "AI Does Not Make Students Lazy" from a disagree perspective.
+
+The artwork is highly expressive and stylized, fully digital illustration (not realistic, not photographic). Thick outlines, exaggerated cartoon characters, flat yet vibrant colors, and strong visual contrasts dominate the scene.
+
+Dramatic and colorful visuals as the main tone, showing clean digital icons of robot, book, clock, and light bulb to represent the topic.
+
+At the center, bold digital graffiti-style cartoon lettering reads:
+"AI Does Not Make Students Lazy"
+
+The composition is blended into two clear visual sections representing the two arguments in an analytical exposition:
+
+Argument 1 visualized through a student using AI on a laptop with floating math equations and a glowing light bulb above their head
+
+Argument 2 visualized through a student organizing ideas with a digital planner, a clock symbol showing time efficiency, and a checklist being completed
+
+Additional hand-drawn-style digital text appears subtly in the mural, such as:
+"understand", "productive", "responsible", and "time management"
+
+Clean digital lighting, strong color contrast, dynamic shapes, and smooth vector-like shading. No wall texture, no paint splashes, no photographic elements. High energy, clear visual storytelling. Designed as an educational digital mural poster for teenage students.
+  </div>
+</div>
+
+<!-- SLIDE 11: FINAL CHECKLIST -->
+<div class="slide" id="slide-11">
+  <h2>✅ Final Checklist</h2>
+  <p>Before using your prompt in Sora, check these items:</p>
+  
+  <div class="checklist">
+    <div class="checklist-item">Topic is clear and specific</div>
+    <div class="checklist-item">Position (agree/disagree) is stated</div>
+    <div class="checklist-item">Two argument visuals are described</div>
+    <div class="checklist-item">3-4 keywords are included</div>
+    <div class="checklist-item">Icons match the keywords and arguments</div>
+    <div class="checklist-item">All [brackets] have been replaced</div>
+    <div class="checklist-item">No style instructions were deleted</div>
+  </div>
+  
+  <button class="btn btn-primary" onclick="celebrate()">I'm Ready! 🎉</button>
+</div>
+
+<!-- SLIDE 12: QUICK REFERENCE -->
+<div class="slide" id="slide-12">
+  <h2>📌 Quick Reference Guide</h2>
+  
+  <div class="example-box">
+    <h3>Step-by-Step Summary:</h3>
+    <p><strong>Step 1:</strong> Read your analytical text and identify: Topic, Stance, Argument 1, Argument 2, Keywords</p>
+    
+    <p><strong>Step 2:</strong> Turn arguments into visuals using the 3-Question Formula:
+    <br>• Who? • Doing what? • Symbol?</p>
+    
+    <p><strong>Step 3:</strong> Choose 3-4 strong keywords (not general words)</p>
+    
+    <p><strong>Step 4:</strong> Choose simple icons (picture version of keywords)</p>
+    
+    <p><strong>Step 5:</strong> Replace ONLY the [brackets] in the prompt template</p>
+    
+    <p><strong>Step 6:</strong> Check the final checklist</p>
+    
+    <p><strong>Step 7:</strong> Use your prompt in Sora!</p>
+  </div>
+  
+  <button class="btn" onclick="scrollToSlide(0)">Start Over</button>
+</div>
+
+<!-- Navigation Dots -->
+<div class="navigation" id="navigation">
+  <!-- Generated by JavaScript -->
+</div>
+
+<div class="scroll-hint" id="scroll-hint">
+  Scroll down or click dots to navigate ↓
+</div>
+
+<script>
+// Generate navigation dots
+const slides = document.querySelectorAll('.slide');
+const navigation = document.getElementById('navigation');
+slides.forEach((slide, index) => {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot';
+  if (index === 0) dot.classList.add('active');
+  dot.onclick = () => scrollToSlide(index);
+  navigation.appendChild(dot);
+});
+
+// Scroll to slide function
+function scrollToSlide(index) {
+  slides[index].scrollIntoView({ behavior: 'smooth' });
+}
+
+// Update active dot on scroll
+let isScrolling;
+window.addEventListener('scroll', () => {
+  window.clearTimeout(isScrolling);
+  isScrolling = setTimeout(() => {
+    const scrollPosition = window.scrollY + window.innerHeight / 2;
+    slides.forEach((slide, index) => {
+      const slideTop = slide.offsetTop;
+      const slideBottom = slideTop + slide.offsetHeight;
+      const dots = document.querySelectorAll('.nav-dot');
+      
+      if (scrollPosition >= slideTop && scrollPosition < slideBottom) {
+        dots.forEach(dot => dot.classList.remove('active'));
+        dots[index].classList.add('active');
+      }
+    });
+  }, 50);
+});
+
+// Hide scroll hint after first scroll
+let scrolled = false;
+window.addEventListener('scroll', () => {
+  if (!scrolled) {
+    document.getElementById('scroll-hint').style.opacity = '0';
+    scrolled = true;
+  }
+});
+
+// Celebrate function
+function celebrate() {
+  const confetti = ['🎉', '🎊', '✨', '🌟', '⭐'];
+  for (let i = 0; i < 50; i++) {
+    setTimeout(() => {
+      const emoji = document.createElement('div');
+      emoji.innerHTML = confetti[Math.floor(Math.random() * confetti.length)];
+      emoji.style.position = 'fixed';
+      emoji.style.left = Math.random() * 100 + 'vw';
+      emoji.style.top = '-50px';
+      emoji.style.fontSize = '2em';
+      emoji.style.zIndex = '9999';
+      emoji.style.animation = 'fall 3s linear';
+      document.body.appendChild(emoji);
+      
+      setTimeout(() => emoji.remove(), 3000);
+    }, i * 50);
+  }
+  
+  alert('🎉 Congratulations! You are ready to create your Sora poster!\n\nRemember:\n✔ Only replace [brackets]\n✔ Keep style instructions\n✔ Check your final prompt before using it in Sora');
+}
+
+// Add fall animation
+const style = document.createElement('style');
+style.innerHTML = `
+@keyframes fall {
+  to {
+    top: 100vh;
+    transform: rotate(360deg);
+  }
+}
+`;
+document.head.appendChild(style);
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  const currentScroll = window.scrollY;
+  let currentSlide = 0;
+  
+  slides.forEach((slide, index) => {
+    if (currentScroll >= slide.offsetTop - 100) {
+      currentSlide = index;
+    }
+  });
+  
+  if (e.key === 'ArrowDown' && currentSlide < slides.length - 1) {
+    scrollToSlide(currentSlide + 1);
+  } else if (e.key === 'ArrowUp' && currentSlide > 0) {
+    scrollToSlide(currentSlide - 1);
+  }
+});
+</script>
+
+</body>
+</html>
